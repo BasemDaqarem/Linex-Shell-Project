@@ -2,7 +2,7 @@
 *                    Shell Development Project                    *
 \******************************************************************/
 # Custom UNIX Shell Manual
-# Authors: Basem Daqarem, Ahmed Kalloub, Abd Al-Hamid
+# by: Basem Daqarem
 
 <about>
 This document is the user manual for our custom UNIX shell. The shell is designed to provide a simple, educational command-line interface for interacting with the operating system. It supports a range of built-in commands, external program execution, input/output redirection, batch processing, and background jobs. This manual explains each feature in detail, with examples and notes for new users.
