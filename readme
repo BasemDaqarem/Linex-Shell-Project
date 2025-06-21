@@ -1,0 +1,304 @@
+/******************************************************************\
+*                    Shell Development Project                    *
+\******************************************************************/
+# Custom UNIX Shell Manual
+# Authors: Basem Daqarem, Ahmed Kalloub, Abd Al-Hamid
+
+<about>
+This document is the user manual for our custom UNIX shell. The shell is designed to provide a simple, educational command-line interface for interacting with the operating system. It supports a range of built-in commands, external program execution, input/output redirection, batch processing, and background jobs. This manual explains each feature in detail, with examples and notes for new users.
+
+<help>
+/************************************************************\
+*                        HELP SYSTEM                        *
+*------------------------------------------------------------*
+*  The shell provides a built-in help system.                *
+*  To access help for any command, type:                     *
+*                                                            *
+*      help <command>                                        *
+*                                                            *
+*  myshell supports the following internal commands:          *
+*                                                            *
+*      cd        - Change the current directory               *
+*      cat       - Display contents of files                  *
+*      clr/clear - Clear the terminal screen                  *
+*      dir       - List directory contents                    *
+*      echo      - Display text or file contents              *
+*      environ   - Show environment variables                 *
+*      help      - Show help information                      *
+*      myshell   - Run a batch file of commands               *
+*      pause     - Pause shell until Enter is pressed         *
+*      pwd       - Print current working directory            *
+*      quit/exit - Exit the shell                             *
+*                                                            *
+*  To view the entire manual, type:                          *
+*                                                            *
+*      help more                                             *
+*                                                            *
+*  The following sections describe each command and feature   *
+*  in detail.                                                *
+\************************************************************/
+
+#
+
+<help shell>
+The shell is a command-line interpreter. It reads user input, parses commands, and executes them. The shell can run in interactive mode (prompting for commands) or batch mode (reading commands from a file). It supports both built-in commands and external programs. The shell prompt displays the current user and working directory.
+#
+
+<help command> <help commands> <help internal command> <help internal commands>
+The shell supports the following internal commands:
+
+    cd        - Change the current directory
+    cat       - Display contents of files
+    clr/clear - Clear the terminal screen
+    dir       - List directory contents
+    echo      - Display text or file contents
+    environ   - Show environment variables
+    help      - Show help information
+    myshell   - Run a batch file of commands
+    pause     - Pause shell until Enter is pressed
+    pwd       - Print current working directory
+    quit/exit - Exit the shell
+
+To see usage for a specific command, type 'help <command>'.
+#
+
+<help cd>
+Change the current working directory.
+
+Usage:
+    cd [directory]
+
+- If [directory] is provided, the shell attempts to change to that directory.
+- If no argument is given, the shell prints the current directory.
+- If the directory does not exist, an error is shown.
+- The PWD environment variable is updated on success.
+- You can also specify a directory in a file using input redirection:
+      cd <dirfile.txt
+- Paths can be absolute, relative, or use ~ for home.
+#
+
+<help clr> <help clear>
+Clear the terminal screen.
+
+Usage:
+    clr
+    clear
+
+- No arguments are needed.
+- This command simply clears the display area.
+#
+
+<help dir>
+List the contents of a directory.
+
+Usage:
+    dir [directory]
+
+- If [directory] is given, lists its contents.
+- If no argument is given, lists the current directory.
+- Uses 'ls -al' to show detailed information.
+- You can specify the directory in a file with input redirection:
+      dir <dirfile.txt
+- Output can be redirected to one or more files:
+      dir >out.txt >out2.txt
+#
+
+<help echo>
+Display a line of text or the contents of files.
+
+Usage:
+    echo [text]
+
+- Prints the given text to the screen.
+- Multiple words are separated by a single space.
+- You can also display the contents of files using input redirection:
+      echo <file1.txt <file2.txt
+- Output can be redirected to files:
+      echo hello >out.txt
+- Both input and output redirection can be combined.
+#
+
+<help environ>
+Display all environment variables.
+
+Usage:
+    environ
+
+- Lists all environment variables, one per line.
+- Output can be redirected to files:
+      environ >env.txt
+- No arguments are needed.
+#
+
+<help help>
+Display the shell manual or help for a specific command.
+
+Usage:
+    help [command]
+    help more
+
+- 'help' alone prints usage information.
+- 'help <command>' shows details for that command.
+- 'help more' displays the entire manual using the 'more' filter.
+- Output can be redirected to files.
+#
+
+<help myshell>
+Run a batch file of commands.
+
+Usage:
+    myshell <batchfile>
+
+- Reads and executes commands from the specified file.
+- When the end of the file is reached, the shell exits batch mode.
+- Output can be redirected to files:
+      myshell batch.txt >out.txt
+- Prevents infinite recursion if a batch file calls itself.
+#
+
+<help pause>
+Pause the shell until Enter is pressed.
+
+Usage:
+    pause
+
+- Displays a message and waits for the user to press Enter.
+- Ignores any other input until Enter is received.
+#
+
+<help pwd>
+Display the current working directory.
+
+Usage:
+    pwd
+
+- Prints the value of the PWD environment variable.
+- Output can be redirected to files.
+#
+
+<help quit> <help exit>
+Exit the shell.
+
+Usage:
+    quit
+    exit
+
+- Terminates the shell session.
+- No arguments are needed.
+#
+
+<help redirection> <help i/o redirection> <help io redirection>
+The shell supports input and output redirection for both built-in and external commands.
+
+- Use '<' to read input from a file.
+- Use '>' to write output to a file (overwrites or creates).
+- Use '>>' to append output to a file.
+- Multiple input or output files can be specified for some commands.
+
+Examples:
+    echo hello >out.txt
+    dir <dirfile.txt >out.txt
+    program arg1 <input.txt >output.txt
+
+If a file cannot be opened, an error is displayed.
+#
+
+<help background execution> <help background>
+Run commands in the background by appending '&' to the command line.
+
+Usage:
+    command &
+
+- The shell will not wait for the command to finish.
+- The prompt returns immediately.
+- Useful for long-running tasks or batch jobs.
+#
+
+<help path> <help ..> <help .> <help ~>
+Pathnames can be absolute, relative, or use special symbols:
+
+- '.' refers to the current directory.
+- '..' refers to the parent directory.
+- '~' refers to the user's home directory.
+- Paths with spaces should use '\ ' to escape spaces.
+
+Examples:
+    cd ../folder
+    dir ~/Documents
+    echo <my\ file.txt
+#
+
+<help batch mode>
+Batch mode allows the shell to execute a series of commands from a file.
+
+Usage:
+    myshell <batchfile>
+
+- Each line in the batch file is executed as a command.
+- When the end of the file is reached, the shell exits batch mode.
+- Batch files can use all features of the shell, including redirection and background jobs.
+- Infinite recursion is prevented if a batch file calls itself.
+#
+
+<help cat>
+Display the contents of one or more files.
+
+Usage:
+    cat [file1] [file2] ...
+    cat < inputfile
+
+- Prints the contents of each specified file to the screen.
+- Multiple files can be listed; their contents will be shown in order.
+- You can use input redirection to display a file: cat < file.txt
+- If a file cannot be opened, an error message is shown.
+- Output can be redirected to files as well: cat file.txt > out.txt
+#
+
+<examples>
+Here are some example commands you can try in the shell:
+
+    cd /tmp
+    dir >listing.txt
+    echo Hello, world! >greeting.txt
+    environ >>envlog.txt
+    myshell script.bat
+    pause
+    pwd
+    quit
+
+You can also chain redirections and use background execution:
+
+    longtask <input.txt >output.txt &
+    dir <folders.txt >out1.txt >out2.txt
+#
+
+<notes>
+- All commands and arguments are separated by spaces or tabs.
+- The shell ignores lines starting with '#' (comments).
+- If a command is not recognized, an error message is shown.
+- The shell environment is updated as needed (e.g., PWD, PATH).
+- The shell is case-sensitive.
+#
+
+<credits>
+This shell was developed as an educational project by:
+
+    Basem Daqarem
+    Ahmed Kalloub
+    Abd Al-Hamid
+
+Thank you for using our shell!
+#
+
+/********************************************\
+*           Project Authors                 *
+*                                          *
+*   Basem Daqarem                           *
+*   Ahmed Kalloub                           *
+*   Abed AlHameed Mieqati                   *
+*                                          *
+*        Thank you for using our shell!     *
+\********************************************/
+
+
+</rewritten_file> 
