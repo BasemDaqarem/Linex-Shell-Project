@@ -1,0 +1,29 @@
+name: myshell
+base: core26
+version: '1.0'
+title: myshell
+summary: Educational UNIX shell with built-ins, redirection and background jobs
+description: |
+  myshell is a small command interpreter written in C as an operating
+  systems course project. It runs external programs, supports the
+  built-in commands cd, cat, clr, dir, echo, environ, help, pause, pwd
+  and quit, input and output redirection with <, > and >>, batch files,
+  and background execution with &.
+
+  The snap is strictly confined: commands run inside the snap's sandbox
+  and see the core26 base, not the host system. See PACKAGING.md.
+grade: stable
+confinement: strict
+
+apps:
+  myshell:
+    command: usr/bin/myshell
+    plugs:
+      - home
+
+parts:
+  myshell:
+    plugin: make
+    source: .
+    make-parameters:
+      - PREFIX=/usr
