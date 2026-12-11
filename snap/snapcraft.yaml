@@ -32,3 +32,9 @@ parts:
     source: .
     make-parameters:
       - PREFIX=/usr
+    # snapcraft does not inject hardening flags the way dpkg-buildflags
+    # does, so set the same ones the .deb is built with.
+    build-environment:
+      - CPPFLAGS: "-D_FORTIFY_SOURCE=3"
+      - CFLAGS: "-O2 -fstack-protector-strong -fstack-clash-protection -fcf-protection -Wformat -Werror=format-security"
+      - LDFLAGS: "-Wl,-z,relro -Wl,-z,now"
