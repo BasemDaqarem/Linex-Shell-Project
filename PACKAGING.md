@@ -24,6 +24,7 @@ All builds were done on Ubuntu 26.04 LTS running under WSL2 on Windows 11.
 
 | File | Purpose |
 |---|---|
+| `LICENSE` | MIT license text |
 | `makefile` | Builds the binary. `install` and `uninstall` respect `DESTDIR`, `PREFIX`, `BINDIR`, `DATADIR` and `MANDIR` |
 | `myshell.1` | Manual page, installed by `make install` |
 | `snap/snapcraft.yaml` | Snap recipe |
@@ -219,9 +220,10 @@ parts:
   the snap name.
 - **`grade: stable`** allows release to the stable and candidate channels.
   `devel` would restrict it to edge and beta.
-- **`title`, `website`, `source-code`, `issues`, `contact`** clear
-  snapcraft's metadata linter. `license` is left empty on purpose; see
-  [section 9](#9-known-limitations).
+- **`license: MIT`** is an SPDX license expression. The Snap Store shows
+  it on the snap's page.
+- **`title`, `license`, `website`, `source-code`, `issues`, `contact`**
+  clear every snapcraft metadata linter note.
 
 ### Why destructive mode was used
 
@@ -434,9 +436,18 @@ parsed by tools, so it must match exactly. `dch` writes it correctly.
 ### `debian/copyright`
 
 DEP-5 machine-readable format. `Files: *` covers upstream code and
-`Files: debian/*` covers the packaging. The license paragraph states
-the truth: **no license has been granted**. See
-[section 9](#9-known-limitations).
+`Files: debian/*` covers the packaging. Both use the same license, so
+its text appears once, in a standalone `License: Expat` paragraph that
+the `Files` paragraphs refer to by name.
+
+The upstream `LICENSE` file says "MIT", but `debian/copyright` says
+`Expat`. Several different licenses are called "MIT", so the DEP-5 spec
+uses the unambiguous name `Expat` for this text. SPDX calls the same
+text `MIT`, which is why `snapcraft.yaml` uses `MIT`.
+
+The `LICENSE` file is not installed by the makefile.
+`/usr/share/doc/myshell/copyright` already carries the license, and
+lintian flags a second copy as `extra-license-file`.
 
 ### `debian/source/format`: `3.0 (quilt)`, not `3.0 (native)`
 
@@ -473,12 +484,15 @@ Final result: no errors, one warning (`initial-upload-closes-no-bugs`).
 
 ## 9. Known limitations
 
-- **No license.** The project has no license file. Without one, nobody
-  may legally redistribute it. Debian requires a DFSG-free license, and
-  the Snap Store asks for an SPDX `license` field. All three authors must
-  agree on a license (for example GPL-3.0-or-later or MIT) and add a
-  `LICENSE` file. Then update `debian/copyright` and add `license:` to
-  `snapcraft.yaml`.
+- **License consent.** The project is under the MIT license, which is
+  DFSG-free. The copyright belongs to all three authors, so the license
+  is valid only if all three agree to it. Get that agreement in writing
+  (for example, a sign-off on the commit that added `LICENSE`) before
+  publishing. The source files carry no license header, so
+  `licensecheck` reports them as `UNKNOWN`. Debian does not require
+  headers when a `LICENSE` file covers the whole tree, but an
+  `SPDX-License-Identifier: MIT` line at the top of each file makes the
+  license clear file by file.
 - **Output is duplicated when stdout is not a terminal.** This bug was in
   the shell before packaging. When stdout is a pipe or file, stdio
   fully buffers it. The shell `fork()`s while text is still buffered;
@@ -509,47 +523,45 @@ Final result: no errors, one warning (`initial-upload-closes-no-bugs`).
 
 ### Snap Store
 
-1. Add a license (section 9) and set `license:` in `snapcraft.yaml`.
-2. Create an Ubuntu One account and run `snapcraft login`.
-3. Reserve the name: `snapcraft register myshell`. Names are global; if
+1. Create an Ubuntu One account and run `snapcraft login`.
+2. Reserve the name: `snapcraft register myshell`. Names are global; if
    it is taken, rename the snap.
-4. Decide the confinement. Strict passes automatic review. For classic,
+3. Decide the confinement. Strict passes automatic review. For classic,
    change `confinement: classic` and request approval on the Snapcraft
    forum ("store-requests" category), explaining that a shell must run
    host programs. A classic snap runs on the host's root file system,
    so its binaries must be linked to find their libraries in `$SNAP` or
    the base rather than the host. snapcraft's `classic` linter, which
    runs at pack time, reports binaries that are not.
-5. Build in a clean environment (`snapcraft pack` with LXD, or
+4. Build in a clean environment (`snapcraft pack` with LXD, or
    `snapcraft remote-build` for several architectures).
-6. Upload and release to a channel:
+5. Upload and release to a channel:
    `snapcraft upload --release=edge myshell_1.0_amd64.snap`. Promote to
    `beta`, `candidate` and `stable` after testing.
-7. Interfaces that do not auto-connect (`removable-media`,
+6. Interfaces that do not auto-connect (`removable-media`,
    `personal-files`) need a Store request to auto-connect.
 
 ### Debian
 
 New packages reach Debian through a Debian Developer who sponsors them.
 
-1. Add a DFSG-free license (section 9).
-2. File an **ITP** (Intent To Package) bug against the `wnpp`
+1. File an **ITP** (Intent To Package) bug against the `wnpp`
    pseudo-package with `reportbug wnpp`. Put the bug number in the
    changelog: `* Initial release. (Closes: #NNNNNNN)`. This clears the
    last lintian warning.
-3. Tag a release upstream, and add `debian/watch` so `uscan` can find new
+2. Tag a release upstream, and add `debian/watch` so `uscan` can find new
    versions.
-4. Optional but expected: put the packaging on salsa.debian.org and add
+3. Optional but expected: put the packaging on salsa.debian.org and add
    `Vcs-Git` / `Vcs-Browser`; add `debian/tests/` so autopkgtest can
    check the installed package; add `debian/upstream/metadata`.
-5. Build in a clean `unstable` chroot (`sbuild` or `pbuilder`) to prove
+4. Build in a clean `unstable` chroot (`sbuild` or `pbuilder`) to prove
    the build dependencies are complete. Run lintian with no errors or
    warnings.
-6. Sign the source package (`debuild -S`) and upload it to
+5. Sign the source package (`debuild -S`) and upload it to
    **mentors.debian.net** with `dput mentors`.
-7. File an **RFS** (Request For Sponsorship) bug against
+6. File an **RFS** (Request For Sponsorship) bug against
    `sponsorship-requests`. A sponsor reviews the package and uploads it.
-8. A new source package waits in the **NEW** queue until the FTP masters
+7. A new source package waits in the **NEW** queue until the FTP masters
    check its license and contents. After that, it migrates from
    `unstable` to `testing` when it meets the migration rules.
 
