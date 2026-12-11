@@ -2,6 +2,7 @@ name: myshell
 base: core26
 version: '1.0'
 title: myshell
+license: MIT
 summary: Educational UNIX shell with built-ins, redirection and background jobs
 description: |
   myshell is a small command interpreter written in C as an operating
