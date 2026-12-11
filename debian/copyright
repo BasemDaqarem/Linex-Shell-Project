@@ -1,0 +1,19 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: myshell
+Upstream-Contact: Basem Daqarem <basemdaqarem1@gmail.com>
+
+Files: *
+Copyright: 2025 Basem Daqarem
+           2025 Ahmed Kalloub
+           2025 Abed AlHameed Mieqati
+License: no-license
+
+Files: debian/*
+Copyright: 2026 Basem Daqarem <basemdaqarem1@gmail.com>
+License: no-license
+
+License: no-license
+ The authors have not chosen a license for this software. Until they do,
+ all rights are reserved and the software cannot be redistributed. This
+ package is not suitable for upload to Debian until a DFSG-compatible
+ license is added. See PACKAGING.md.

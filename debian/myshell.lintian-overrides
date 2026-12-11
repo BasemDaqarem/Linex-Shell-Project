@@ -1,0 +1,4 @@
+# The help builtin reads this file at runtime, so it is program data, not
+# documentation. Policy 12.3 forbids programs from depending on files in
+# /usr/share/doc, which an administrator may exclude.
+package-contains-documentation-outside-usr-share-doc [usr/share/myshell/readme]

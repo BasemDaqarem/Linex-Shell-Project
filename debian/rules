@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+# Turn on every hardening feature dpkg-buildflags offers.
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@
+
+# The upstream makefile defaults to /usr/local; Debian packages use /usr.
+# dh_auto_install already passes DESTDIR=debian/myshell.
+override_dh_auto_install:
+	dh_auto_install -- PREFIX=/usr
