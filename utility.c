@@ -708,6 +708,10 @@ int builtin_help(char **argv, const IO_Redirect *output, int *flags) { // Start 
     }
 
     manual = fopen(getenv("manual_path"), "r"); // Open the manual file for reading
+    if (!manual) { // Manual missing or unreadable: report it instead of crashing
+        fprintf(stderr, "help: cannot open manual '%s': %s\n", getenv("manual_path"), strerror(errno));
+        return -1;
+    }
 
     // Search for the keyword section
     while (!feof(manual) && fgets(buffer, BUFFER_SIZE, manual)) { // Read each line until end of file or keyword found
