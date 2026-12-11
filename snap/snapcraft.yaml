@@ -12,6 +12,10 @@ description: |
 
   The snap is strictly confined: commands run inside the snap's sandbox
   and see the core26 base, not the host system. See PACKAGING.md.
+website: https://github.com/BasemDaqarem/Shell
+source-code: https://github.com/BasemDaqarem/Shell
+issues: https://github.com/BasemDaqarem/Shell/issues
+contact: https://github.com/BasemDaqarem/Shell/issues
 grade: stable
 confinement: strict
 
