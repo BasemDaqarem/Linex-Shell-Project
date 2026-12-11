@@ -10,6 +10,7 @@
 PREFIX  ?= /usr/local
 BINDIR  ?= $(PREFIX)/bin
 DATADIR ?= $(PREFIX)/share
+MANDIR  ?= $(DATADIR)/man
 INSTALL ?= install
 
 CFLAGS  += -Wall
@@ -23,12 +24,14 @@ myshell: $(SRCS) $(HDRS)
 # The manual is read at runtime by the help builtin, so it is program data
 # (share/myshell), not documentation (share/doc).
 install: myshell
-	$(INSTALL) -d $(DESTDIR)$(BINDIR) $(DESTDIR)$(DATADIR)/myshell
+	$(INSTALL) -d $(DESTDIR)$(BINDIR) $(DESTDIR)$(DATADIR)/myshell $(DESTDIR)$(MANDIR)/man1
 	$(INSTALL) -m 0755 myshell $(DESTDIR)$(BINDIR)/myshell
 	$(INSTALL) -m 0644 readme $(DESTDIR)$(DATADIR)/myshell/readme
+	$(INSTALL) -m 0644 myshell.1 $(DESTDIR)$(MANDIR)/man1/myshell.1
 
 uninstall:
 	rm -f $(DESTDIR)$(BINDIR)/myshell $(DESTDIR)$(DATADIR)/myshell/readme
+	rm -f $(DESTDIR)$(MANDIR)/man1/myshell.1
 	-rmdir $(DESTDIR)$(DATADIR)/myshell
 
 clean:

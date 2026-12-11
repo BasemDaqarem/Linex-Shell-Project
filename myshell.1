@@ -1,0 +1,90 @@
+.TH MYSHELL 1 "December 2026" "myshell 1.0" "User Commands"
+.SH NAME
+myshell \- educational UNIX shell with redirection and background jobs
+.SH SYNOPSIS
+.B myshell
+.RI [ batchfile ]
+.SH DESCRIPTION
+.B myshell
+is a small command interpreter written as an operating systems course
+project.
+Without arguments it clears the screen and reads commands from standard
+input, showing the user name and current directory in the prompt.
+With a
+.I batchfile
+argument it runs the commands in that file and exits.
+.PP
+A command that is not a built-in is run as an external program found
+through
+.BR PATH .
+.SH BUILT-IN COMMANDS
+.TP
+.BI "cd " [directory]
+Change the current directory, or print it if no directory is given.
+.TP
+.BI "cat " file...
+Print the contents of files.
+.TP
+.BR clr ", " clear
+Clear the screen.
+.TP
+.BI "dir " [directory]
+List the contents of a directory.
+.TP
+.BI "echo " text...
+Print text.
+.TP
+.B environ
+Print all environment variables.
+.TP
+.BI "help " [command]
+Show the manual section for a command.
+.B "help more"
+shows the whole manual.
+.TP
+.BI "myshell " batchfile
+Run the commands in a batch file.
+.TP
+.B pause
+Wait until Enter is pressed.
+.TP
+.B pwd
+Print the current directory.
+.TP
+.BR quit ", " exit
+Leave the shell.
+.SH REDIRECTION
+.TP
+.BI "< " file
+Read standard input from
+.IR file .
+.TP
+.BI "> " file
+Write standard output to
+.IR file ,
+replacing its contents.
+.TP
+.BI ">> " file
+Append standard output to
+.IR file .
+.SH BACKGROUND JOBS
+A command followed by
+.B &
+runs in the background.
+The shell prints its process ID and reads the next command at once.
+.SH ENVIRONMENT
+.TP
+.B shell_path
+Set by the shell to the full path of its own binary.
+.TP
+.B manual_path
+Set by the shell to the manual file used by
+.BR help .
+.SH FILES
+.TP
+.I /usr/share/myshell/readme
+The manual read by the
+.B help
+built-in.
+.SH AUTHORS
+Basem Daqarem, Ahmed Kalloub and Abed AlHameed Mieqati.
