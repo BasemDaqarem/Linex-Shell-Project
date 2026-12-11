@@ -1,1 +1,17 @@
 /~$ell_Shell_Report.docx
+# Build output
+/myshell
+
+# snapcraft
+/parts/
+/stage/
+/prime/
+/*.snap
+
+# debhelper
+/debian/.debhelper/
+/debian/myshell/
+/debian/files
+/debian/*.substvars
+/debian/*.debhelper.log
+/debian/debhelper-build-stamp
