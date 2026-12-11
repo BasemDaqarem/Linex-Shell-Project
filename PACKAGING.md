@@ -552,7 +552,8 @@ New packages reach Debian through a Debian Developer who sponsors them.
 1. File an **ITP** (Intent To Package) bug against the `wnpp`
    pseudo-package with `reportbug wnpp`. Put the bug number in the
    changelog: `* Initial release. (Closes: #NNNNNNN)`. This clears the
-   last lintian warning.
+   last lintian warning. [ITP.md](ITP.md) has a ready-to-send ITP email
+   and a step-by-step guide, in Arabic.
 2. Tag a release upstream, and add `debian/watch` so `uscan` can find new
    versions.
 3. Optional but expected: put the packaging on salsa.debian.org and add
