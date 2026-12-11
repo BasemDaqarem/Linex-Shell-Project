@@ -203,6 +203,7 @@ parts:
     plugin: make
     source: .
     make-parameters: [PREFIX=/usr]
+    build-environment: [CPPFLAGS: ..., CFLAGS: ..., LDFLAGS: ...]
 ```
 
 - **`base: core26`.** This is the newest LTS base, built from Ubuntu 26.04.
@@ -215,6 +216,16 @@ parts:
   where `command:` points, and where the relative manual lookup finds
   `$SNAP/usr/share/myshell/readme`.
 - **`source: .`** builds from the directory that holds `snap/`.
+- **`build-environment`.** dpkg-buildpackage injects hardening flags
+  through `CPPFLAGS`, `CFLAGS` and `LDFLAGS`; snapcraft does not. Without
+  this the snap was built with plain `cc -Wall`. The part sets the same
+  hardening flags the `.deb` uses: `-D_FORTIFY_SOURCE=3`, `-O2`,
+  `-fstack-protector-strong`, `-fstack-clash-protection`,
+  `-fcf-protection`, `-Wl,-z,relro -Wl,-z,now`. The primed binary was
+  checked with `readelf`: it is a PIE with `BIND_NOW` and a `GNU_RELRO`
+  segment, and it calls fortified `_chk` functions. `-g` is left out
+  because snapcraft does not split debug symbols into a separate package
+  the way `dh_strip` does, so they would only make the snap bigger.
 - **`command: usr/bin/myshell`.** The path is relative to `$SNAP`. The
   command is exposed as `/snap/bin/myshell` because the app name equals
   the snap name.
@@ -436,7 +447,9 @@ parsed by tools, so it must match exactly. `dch` writes it correctly.
 ### `debian/copyright`
 
 DEP-5 machine-readable format. `Files: *` covers upstream code and
-`Files: debian/*` covers the packaging. Both use the same license, so
+`Files: debian/*` covers the packaging. The copyright is shared by the
+three authors, and all three agreed to release the code under the MIT
+license (December 2026). Both paragraphs use the same license, so
 its text appears once, in a standalone `License: Expat` paragraph that
 the `Files` paragraphs refer to by name.
 
@@ -484,13 +497,9 @@ Final result: no errors, one warning (`initial-upload-closes-no-bugs`).
 
 ## 9. Known limitations
 
-- **License consent.** The project is under the MIT license, which is
-  DFSG-free. The copyright belongs to all three authors, so the license
-  is valid only if all three agree to it. Get that agreement in writing
-  (for example, a sign-off on the commit that added `LICENSE`) before
-  publishing. The source files carry no license header, so
-  `licensecheck` reports them as `UNKNOWN`. Debian does not require
-  headers when a `LICENSE` file covers the whole tree, but an
+- **No per-file license headers.** The source files carry no license
+  header, so `licensecheck` reports them as `UNKNOWN`. Debian does not
+  require headers when a `LICENSE` file covers the whole tree, but an
   `SPDX-License-Identifier: MIT` line at the top of each file makes the
   license clear file by file.
 - **Output is duplicated when stdout is not a terminal.** This bug was in
@@ -501,15 +510,10 @@ Final result: no errors, one warning (`initial-upload-closes-no-bugs`).
   leftover text. Interactive use on a terminal is not affected. The fix
   is an `fflush(NULL)` before each `fork()` and `_exit()` in failed
   children, a source change outside the scope of packaging.
-- **Compiler warnings with Debian's flags.** `-O2` with
-  `_FORTIFY_SOURCE=3` enables `warn_unused_result` on `fgets`, `chdir`,
-  `getcwd` and `system`, giving 7 `-Wunused-result` warnings. They do
-  not fail the build.
-- **The snap is built without optimization or hardening flags.** snapcraft
-  does not inject `CFLAGS` the way dpkg does, so the snap binary is
-  built with `cc -Wall` only. Ubuntu's gcc still enables PIE and the
-  stack protector by default. To match the `.deb`, add
-  `build-environment: [CFLAGS: "-O2 -g", ...]` to the part.
+- **Compiler warnings with hardening flags.** In both packages, `-O2`
+  with `_FORTIFY_SOURCE=3` enables `warn_unused_result` on `fgets`,
+  `chdir`, `getcwd` and `system`, giving 7 `-Wunused-result` warnings.
+  They do not fail the build. A plain `make` shows none.
 - **A strictly confined shell cannot run host programs** (section 6).
 - **Not registered in `/etc/shells`.** The package does not call
   `add-shell`, so `chsh` will not accept it as a login shell. The shell
